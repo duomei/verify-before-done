@@ -12,7 +12,7 @@ const init = 'scripts/init_verify.mjs';
 
 function project(t, files = {}, config) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'verify project '));
-  t.after(() => fs.rmSync(root, { force: true, recursive: true }));
+  t.after(() => fs.rmSync(root, { force: true, recursive: true, maxRetries: 15, retryDelay: 100 }));
   function write(name, data) {
     const dest = path.join(root, name);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
