@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const skill = fileURLToPath(new URL('../', import.meta.url));
@@ -12,7 +13,15 @@ const init = 'scripts/init_verify.mjs';
 
 function project(t, files = {}, config) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'verify project '));
-  t.after(() => fs.rmSync(root, { force: true, recursive: true, maxRetries: 15, retryDelay: 100 }));
+  t.after(async () => {
+    for (let attempt = 0; attempt < 25; attempt++) {
+      try { fs.rmSync(root, { force: true, recursive: true }); return; }
+      catch (error) {
+        if (!['EBUSY', 'EPERM', 'ENOTEMPTY'].includes(error?.code) || attempt === 24) throw error;
+        await delay(100);
+      }
+    }
+  });
   function write(name, data) {
     const dest = path.join(root, name);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
