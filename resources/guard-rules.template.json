@@ -1,0 +1,88 @@
+{
+  "$schema_note": "Declarative guard rules checked by verify-before-done/scripts/check_guards.mjs",
+  "ignoreDirs": [
+    ".git",
+    ".verify",
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    ".next",
+    ".venv",
+    "__pycache__"
+  ],
+  "requiredFiles": [],
+  "patternRules": [
+    {
+      "id": "no-debugger-statement",
+      "description": "Disallow stray debugger statements in source files",
+      "severity": "error",
+      "pattern": "(?<![\\w$.])debugger(?![\\w$])(?=[ \\t]*(?:;|}|[\\r\\n]|$))",
+      "extensions": [
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".jsx",
+        ".vue",
+        ".svelte",
+        ".html",
+        ".htm",
+        ".mts",
+        ".cts"
+      ],
+      "maxCount": 0,
+      "message": "Remove stray debugger statements before finishing.",
+      "scope": "javascript"
+    },
+    {
+      "id": "no-hardcoded-machine-paths",
+      "description": "Disallow hardcoded personal absolute paths in portable source code",
+      "severity": "error",
+      "pattern": "(/Users/[^\\s\"'`]+|[A-Za-z]:\\\\Users\\\\[^\\s\"'`]+)",
+      "extensions": [
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".jsx",
+        ".py",
+        ".html",
+        ".css",
+        ".htm",
+        ".mts",
+        ".cts",
+        ".vue",
+        ".svelte"
+      ],
+      "maxCount": 0,
+      "message": "Use relative paths or environment variables instead of machine-specific absolute paths."
+    },
+    {
+      "id": "timer-ratchet-budget",
+      "description": "Prevent uncontrolled proliferation of setTimeout/setInterval workarounds",
+      "severity": "warn",
+      "pattern": "\\b(setTimeout|setInterval)\\s*\\(",
+      "extensions": [
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".ts",
+        ".tsx",
+        ".jsx",
+        ".vue",
+        ".svelte",
+        ".html",
+        ".htm",
+        ".mts",
+        ".cts"
+      ],
+      "maxCount": 10,
+      "message": "Timer count exceeded budget. Prefer event-driven/state transitions or justify & tighten this budget.",
+      "scope": "javascript"
+    }
+  ],
+  "commands": []
+}
